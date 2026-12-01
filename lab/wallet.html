@@ -1,0 +1,55 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>MARON Wallet card</title>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+.phones{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin:28px 0}
+.ph{width:300px;height:610px;border-radius:44px;background:#111;padding:12px;box-shadow:0 20px 50px rgba(42,31,25,.25)}
+.sc{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#f2f2f7;position:relative;font-family:-apple-system,system-ui,sans-serif}
+.cap{text-align:center;font-size:13px;color:var(--muted);margin-top:10px;max-width:300px}
+.pass{margin:52px 14px 0;border-radius:14px;background:linear-gradient(160deg,#3a2a21,#1C1411);color:#F1E7DC;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ph-top{display:flex;justify-content:space-between;align-items:center}.ph-top img{width:34px;height:34px;border-radius:50%;background:#F1E7DC}
+.k{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#D39A63}.v{font-size:15px}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.stamps span{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(241,231,220,.35);display:flex;align-items:center;justify-content:center;font-size:18px}
+.stamps span.f{background:#D39A63;border:0;color:#1C1411}
+.row{display:flex;justify-content:space-between;margin-top:8px}
+.qr{background:#fff;border-radius:8px;padding:10px;width:max-content;margin:16px auto 4px}
+.sub{font-size:10px;text-align:center;color:#B5A08E}
+.join{padding:46px 22px;background:var(--cream);height:100%;font-family:var(--sans)}
+.join h3{font-weight:400;font-size:26px;line-height:1.15;margin:12px 0}
+.join input{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;margin:6px 0;font:14px var(--sans)}
+.wbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#000;color:#fff;border-radius:10px;padding:12px;margin-top:10px;font:500 14px -apple-system,system-ui}
+.wbtn.g{background:#fff;color:#000;border:1px solid #ccc}
+.pos{padding:46px 18px;background:#fff;height:100%}
+.pos .big{font-size:42px;text-align:center;margin:20px 0 6px}
+.ok{background:#e8f3e1;border-radius:10px;padding:14px;text-align:center;margin-top:16px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden}td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}th{background:var(--sand);font-weight:500}
+</style></head><body><div class="wrap">
+<div class="lbl">MARON · Πρόταση</div>
+<h1>Κάρτα πόντων στο <span class="it">κινητό</span></h1>
+<p>Ο πελάτης σκανάρει ένα QR στο ταμείο, γράφει όνομα και email και η κάρτα MARON μπαίνει στο Apple Wallet ή στο Google Wallet. Δεν κατεβάζει εφαρμογή. Σε κάθε αγορά το ταμείο σκανάρει το barcode και η κάρτα παίρνει μια σφραγίδα. Με 8 σφραγίδες κερδίζει δώρο, και η κάρτα ενημερώνεται μόνη της με ειδοποίηση στο κινητό.</p>
+<div class="phones">
+ <div><div class="ph"><div class="sc join"><div class="lbl">MARON Club</div><h3>Η κάρτα σου,<br><span class="it" style="color:var(--terra)">στο κινητό.</span></h3><p style="font-size:13px;color:#5b4a3e">8 σφραγίδες = ένα γλυκό δώρο. Κάθε αγορά μετράει.</p><input placeholder="Όνομα"><input placeholder="Email"><div class="wbtn"> Add to Apple Wallet</div><div class="wbtn g">Αποθήκευση στο Google Wallet</div></div></div><div class="cap">1 · Ο πελάτης σκανάρει το QR στο ταμείο</div></div>
+ <div><div class="ph"><div class="sc"><div class="pass">
+  <div class="ph-top"><img src="../assets/img/logo.png" alt=""><div style="text-align:right"><div class="k">Σφραγίδες</div><div class="v">5 / 8</div></div></div>
+  <div class="stamps"><span class="f">✦</span><span class="f">✦</span><span class="f">✦</span><span class="f">✦</span><span class="f">✦</span><span></span><span></span><span>🎁</span></div>
+  <div class="row"><div><div class="k">Μέλος</div><div class="v">Μαρία Π.</div></div><div style="text-align:right"><div class="k">Από</div><div class="v">12/2026</div></div></div>
+  <div class="qr" id="qr"></div><div class="sub">MRN-004217</div>
+ </div><p style="font-size:12px;color:#666;text-align:center;margin:14px 20px">🔔 «Άλλες 3 σφραγίδες για το δώρο σου!»</p></div></div><div class="cap">2 · Η κάρτα στο Wallet. Ενημερώνεται μόνη της.</div></div>
+ <div><div class="ph"><div class="sc pos"><div class="lbl" style="color:#9A6334">Ταμείο · MARON Ίλιον</div><div class="big">📷</div><p style="text-align:center;font-size:14px;color:#555">Σκανάρισμα κάρτας…</p><div class="ok"><b>Μαρία Π.</b><br>+1 σφραγίδα → 6 / 8</div><p style="font-size:12px;color:#888;text-align:center;margin-top:20px">Οποιοδήποτε κινητό ή tablet με κάμερα. Δεν χρειάζεται σύνδεση με το POS.</p></div></div><div class="cap">3 · Το ταμείο σκανάρει από κινητό ή tablet</div></div>
+</div>
+<h2>Δύο τρόποι να γίνει</h2>
+<table><tr><th></th><th>Α · Έτοιμη υπηρεσία (προτείνεται)</th><th>Β · Δικό μας σύστημα</th></tr>
+<tr><td>Τι είναι</td><td>Πλατφόρμα loyalty καρτών Wallet με μηνιαία συνδρομή (π.χ. Boomerangme, PassKit, Loopy Loyalty). Σχεδιάζουμε την κάρτα με το branding της MARON.</td><td>Το φτιάχνουμε εμείς: σελίδα εγγραφής στο site, έκδοση καρτών, εφαρμογή ταμείου.</td></tr>
+<tr><td>Χρόνος</td><td>1–2 μέρες</td><td>2–4 εβδομάδες</td></tr>
+<tr><td>Κόστος</td><td>Μηνιαία συνδρομή της υπηρεσίας. Τις τρέχουσες τιμές τις ελέγχουμε πριν αποφασίσουμε.</td><td>Apple Developer 99 $/έτος + server + χρόνος ανάπτυξης</td></tr>
+<tr><td>Ειδοποιήσεις push</td><td>Ναι, και με τμηματοποίηση πελατών</td><td>Ναι, αλλά τις στήνουμε εμείς</td></tr>
+<tr><td>Ρίσκο</td><td>Εξάρτηση από τρίτη υπηρεσία</td><td>Συντήρηση από εμάς</td></tr></table>
+<h2>Τι χρειάζεται από τον Κυριάκο</h2>
+<ul class="c"><li>Ο κανόνας: πόσες σφραγίδες, τι δώρο, ισχύει σε όλα τα μαγαζιά;</li><li>Μέγιστη αξία αγοράς ανά σφραγίδα (π.χ. 1 σφραγίδα ανά αγορά από 5 €)</li><li>Ποιος σκανάρει: ένα κινητό ή tablet ανά μαγαζί</li><li>Συναίνεση GDPR για τα στοιχεία του πελάτη (μπαίνει στη σελίδα εγγραφής)</li></ul>
+<p style="margin-top:32px"><a href="index.html">← Όλα τα demo</a></p>
+</div>
+<script>new QRCode(document.getElementById('qr'),{text:'MRN-004217',width:110,height:110,colorDark:'#1C1411',colorLight:'#ffffff'});</script>
+</body></html>

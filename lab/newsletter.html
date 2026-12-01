@@ -1,0 +1,49 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>MARON Club popup</title>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F1ECE6;--caramel:#9A6334;--terra:#A5502F;--cacao:#2A1F19;--line:rgba(42,31,25,.16)}
+html,body{margin:0;height:100%;background:#1C1411}iframe{border:0;width:100%;height:100%;display:block}
+.nl-ov{position:fixed;inset:0;background:rgba(15,10,8,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .4s}
+.nl-ov.on{opacity:1;pointer-events:auto}
+.nl{position:relative;display:grid;grid-template-columns:1fr 1.1fr;max-width:760px;width:100%;background:var(--cream);color:var(--cacao);border-radius:6px;overflow:hidden;font-family:Commissioner,system-ui,sans-serif;transform:translateY(16px);transition:transform .5s}
+.nl-ov.on .nl{transform:none}
+.nl-im{background:url(../assets/img/gen/panettone-1.webp) center/cover;min-height:420px}
+.nl-b{padding:40px 36px 32px;display:flex;flex-direction:column;justify-content:center}
+.nl-l{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--caramel)}
+.nl h3{font-weight:400;font-size:30px;line-height:1.15;margin:.35em 0 .3em}.nl h3 i{font-family:"Cormorant Garamond",serif;color:var(--terra)}
+.nl p{margin:0 0 18px;font-size:15px;line-height:1.55;color:#5b4a3e}
+.nl input[type=email]{width:100%;padding:14px 14px;border:1px solid var(--line);background:#fff;font:15px Commissioner,sans-serif;border-radius:3px}
+.nl .ck{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#6d5b4e;margin:12px 0 16px;line-height:1.4}
+.nl button.go{width:100%;padding:14px;background:var(--cacao);color:var(--cream);border:0;font:500 12px Commissioner,sans-serif;letter-spacing:.28em;text-transform:uppercase;border-radius:3px;cursor:pointer}
+.nl .no{background:none;border:0;color:#8a7768;font-size:12px;margin-top:12px;cursor:pointer;text-decoration:underline}
+.nl .x{position:absolute;top:10px;right:12px;background:rgba(241,236,230,.9);border:0;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.nl .done{display:none}.nl.sent form{display:none}.nl.sent .done{display:block}
+.tag{position:fixed;left:12px;bottom:12px;background:#fff;color:#2A1F19;font:12px Commissioner,sans-serif;padding:8px 12px;border-radius:99px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.tag button{margin-left:8px;border:0;background:#2A1F19;color:#fff;border-radius:99px;padding:4px 10px;cursor:pointer;font:inherit}
+@media(max-width:640px){.nl-ov{align-items:flex-end;padding:0}.nl{grid-template-columns:1fr;border-radius:16px 16px 0 0}.nl-im{min-height:170px}.nl-b{padding:26px 20px 22px}.nl h3{font-size:25px}}
+</style></head><body>
+<iframe src="../index.html" title="MARON"></iframe>
+<div class="nl-ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="nlt">
+ <div class="nl" id="nl">
+  <button class="x" aria-label="Κλείσιμο" onclick="hide()">×</button>
+  <div class="nl-im" role="img" aria-label="Panettone Brookie"></div>
+  <div class="nl-b">
+   <div class="nl-l">MARON Club</div>
+   <h3 id="nlt">Τα νέα μας γλυκά,<br><i>πρώτοι εσείς.</i></h3>
+   <form onsubmit="event.preventDefault();document.getElementById('nl').classList.add('sent')">
+    <p>Γράψου στο newsletter και μάθε πρώτος για νέα προϊόντα, limited γλυκά και τα εγκαίνια στο Γαλάτσι. Ένα email τον μήνα, όχι spam.</p>
+    <input type="email" required placeholder="Το email σου" aria-label="Email">
+    <label class="ck"><input type="checkbox" required> Συμφωνώ να λαμβάνω email από τη MARON. Μπορώ να διαγραφώ όποτε θέλω.</label>
+    <button class="go" type="submit">Εγγραφή</button>
+    <button class="no" type="button" onclick="hide()">Όχι τώρα</button>
+   </form>
+   <div class="done"><p style="font-size:17px;color:#2A1F19">Σχεδόν έτοιμο! Σου στείλαμε ένα email: πάτα το κουμπί μέσα για να επιβεβαιώσεις την εγγραφή σου.</p><button class="go" onclick="hide()">Συνέχεια στο site</button></div>
+  </div>
+ </div>
+</div>
+<div class="tag">Demo popup · εμφανίζεται μετά από λίγα δευτερόλεπτα <button onclick="show()">Δείξε ξανά</button></div>
+<script>
+const ov=document.getElementById('ov');function show(){document.getElementById('nl').classList.remove('sent');ov.classList.add('on')}function hide(){ov.classList.remove('on')}
+ov.addEventListener('click',e=>{if(e.target===ov)hide()});addEventListener('keydown',e=>{if(e.key==='Escape')hide()});setTimeout(show,2500);
+</script></body></html>

@@ -1,0 +1,11 @@
+:root{--cream:#F1ECE6;--sand:#E6DCCF;--caramel:#9A6334;--terra:#A5502F;--cacao:#2A1F19;--muted:#7d6a5b;--line:rgba(42,31,25,.14);--sans:"Commissioner",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--cream);color:var(--cacao);font:16px/1.55 var(--sans)}
+a{color:var(--caramel)}.wrap{max-width:1040px;margin:0 auto;padding:40px 16px 80px}
+.lbl{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--caramel)}
+h1,h2{font-weight:400;letter-spacing:.02em;margin:.2em 0 .4em}h1{font-size:clamp(30px,5vw,48px)}h2{font-size:24px;margin-top:48px}
+.it{font-family:var(--serif);font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:inherit;display:block}
+.card b{display:block;font-weight:500;margin-bottom:4px}.card:hover{border-color:var(--caramel)}
+.st{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--sand)}.ok{background:#dfe9d6}.wait{background:#f3e3c9}
+ul.c{padding-left:18px}ul.c li{margin:4px 0}
