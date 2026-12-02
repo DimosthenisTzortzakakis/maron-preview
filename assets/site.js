@@ -126,7 +126,7 @@ function catalogue(DB) {
   const atl = t => { if (t == null) return 'background:var(--sand)'; const a = Math.floor(t / A.per), j = t % A.per, cx = j % A.cols, cy = Math.floor(j / A.cols);
     return `background-image:url(assets/atlas/a${String(a).padStart(2, '0')}.webp?v=${VER});background-size:${A.cols * 100}% ${rows * 100}%;background-position:${cx / (A.cols - 1) * 100}% ${cy / (rows - 1) * 100}%`; };
   $$('[data-evcat]').forEach(el => { const p = P.filter(x => x.all.includes(el.dataset.evcat)).find(x => x.r) || P.find(x => x.all.includes(el.dataset.evcat)); if (p) el.setAttribute('style', atl(p.t)); });   // events add-ons
-  const card = p => `<a class="card" href="proion.html#p${p.id}"><div class="ph">${p.v && p.v.length ? '<span class="vbadge">▶ Βίντεο</span>' : ''}${p.until && Date.now() < Date.parse(p.until) ? '<span class="ltdbadge">Limited edition</span>' : ''}<div class="atl" role="img" aria-label="${esc(p.n)}" style="${atl(p.t)}"></div></div><div class="cap">${esc(p.n)}<small>${esc(cats[p.c[0]]?.name || '')}</small></div></a>`;
+  const card = p => `<a class="card" href="proion.html#p${p.id}"><div class="ph">${p.v && p.v.length ? '<span class="vbadge">▶ Βίντεο</span>' : ''}${p.until && Date.now() < Date.parse(p.until) ? '<span class="ltdbadge">Limited edition</span>' : ''}<div class="atl" role="img" aria-label="${esc(p.n)}" style="${atl(p.t)}"></div></div><div class="cap">${esc(p.n)}<small>${esc(cats[p.c[0]]?.name || '')}${p.code ? ` · ${esc(p.code)}` : ''}</small></div></a>`;
   const label = k => k === 'glyka-tourtes' ? 'Τούρτες (γλυκά)' : k === 'pagoto-tourtes' ? 'Τούρτες παγωτό' : cats[k]?.name;
 
   function listing(list, gridEl, countEl, moreEl, step = 48, pre = 0) {   // pre: cards the server already printed (same order) -> keep them
@@ -136,6 +136,15 @@ function catalogue(DB) {
     moreEl.onclick = draw; if (!list.length) gridEl.innerHTML = '<p class="empty" style="grid-column:1/-1">Δεν βρέθηκαν δημιουργίες. Δοκιμάστε άλλη λέξη.</p>';
   }
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  // product codes (client 2026-12-02): Greek or Latin letters, any case, spaces/dashes, leading zeros -> one key: «Β 0208» = «b208», «μ377» = «M377»
+  const G2L = {α: 'a', β: 'b', ε: 'e', ζ: 'z', η: 'h', ι: 'i', κ: 'k', μ: 'm', ν: 'n', ο: 'o', ρ: 'p', τ: 't', υ: 'y', χ: 'x'};
+  const ckey = s => norm(s || '').replace(/[αβεζηικμνορτυχ]/g, c => G2L[c]).replace(/[\s\-_.#]/g, '').replace(/^([a-z]{0,2})0*(?=\d)/, '$1');
+  const codeHits = (raw, list) => { const k = ckey(raw); if (!/^[a-z]{0,2}\d+$/.test(k)) return null;
+    const hit = list.filter(p => p.code && (ckey(p.code) === k || (/^\d+$/.test(k) && ckey(p.code).replace(/^[a-z]+/, '') === k)));
+    return hit.length ? hit : null; };
+  const textHits = (raw, list, hayOf) => { const ws = raw.trim().split(/\s+/).map(norm); return list.filter(p => { const hay = hayOf(p) + ' ' + ckey(p.code); return ws.every(w => hay.includes(w) || (/^[a-z]{1,2}\d+$/.test(ckey(w)) && hay.includes(ckey(w)))); }); };
+  const search = (raw, list, hayOf) => { const c = codeHits(raw, list), t = textHits(raw, list, hayOf);
+    if (!c) return t; const k = ckey(raw); return /^\d+$/.test(k) ? [...c, ...t.filter(p => !c.includes(p))] : c; };
 
   renderSig(card, byId);
   const hh = $('#homeHot');
@@ -157,7 +166,7 @@ function catalogue(DB) {
     const run = () => { const term = norm(q.value.trim());
       if (!term) { res.hidden = true; shelves.hidden = false; cnt.hidden = true; return; }
       res.hidden = false; shelves.hidden = true; cnt.hidden = false;
-      listing(P.filter(p => { const hay = norm(p.n + ' ' + p.s + ' ' + p.alt + ' ' + (p.sub || '') + ' ' + p.all.map(label).join(' ') + ' ' + (p.code || '')); return q.value.trim().split(/\s+/).map(norm).every(w => hay.includes(w)); }), grid, cnt, more); };
+      listing(search(q.value, P, p => norm(p.n + ' ' + p.s + ' ' + p.alt + ' ' + (p.sub || '') + ' ' + p.all.map(label).join(' ') + ' ' + (p.code || ''))), grid, cnt, more); };
     let tm; q.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 160); };
     const qp = new URLSearchParams(location.search).get('q'); if (qp) { q.value = qp; q.scrollIntoView({block: 'center'}); }   // header search
     run();
@@ -195,7 +204,7 @@ function catalogue(DB) {
         if (grouped && !t) { $('#grid').hidden = true; $('#more').hidden = true; G.hidden = false; $('#count').textContent = `${list.length} δημιουργίες`; if (!ssr || G.dataset.ssr !== k) G.innerHTML = groupsHTML(k, list); G.dataset.ssr = k; return; }
         G.hidden = true; $('#grid').hidden = false;
         const keep = !t && ssr && $('#grid').dataset.ssr === k ? $('#grid').children.length : 0; $('#grid').dataset.ssr = '';
-        listing(t ? list.filter(p => norm(p.n + ' ' + p.s).includes(t)) : list, $('#grid'), $('#count'), $('#more'), 48, keep); };
+        listing(t ? search(q.value, list, p => norm(p.n + ' ' + p.s + ' ' + (p.code || ''))) : list, $('#grid'), $('#count'), $('#more'), 48, keep); };
       let tm; q.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 160); }; run();
       $$('nav.main a.ml').forEach(a => a.toggleAttribute('aria-current', a.dataset.key && anc(k).includes(a.dataset.key)));
     };
