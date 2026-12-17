@@ -137,12 +137,12 @@ function catalogue(DB) {
   }
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   // product codes (client 2026-12-02): Greek or Latin letters, any case, spaces/dashes, leading zeros -> one key: «Β 0208» = «b208», «μ377» = «M377»
-  const G2L = {α: 'a', β: 'b', ε: 'e', ζ: 'z', η: 'h', ι: 'i', κ: 'k', μ: 'm', ν: 'n', ο: 'o', ρ: 'p', τ: 't', υ: 'y', χ: 'x'};
-  const ckey = s => norm(s || '').replace(/[αβεζηικμνορτυχ]/g, c => G2L[c]).replace(/[\s\-_.#]/g, '').replace(/^([a-z]{0,2})0*(?=\d)/, '$1');
+  const G2L = {α: 'a', β: 'b', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'h', θ: 'u', ι: 'i', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'j', ο: 'o', π: 'p', ρ: 'p', σ: 's', ς: 'w', τ: 't', υ: 'y', φ: 'f', χ: 'x', ψ: 'c', ω: 'v'};   // look-alikes + Greek keyboard positions
+  const ckey = s => norm((s || '').replace(/Σ/g, 'σ')).replace(/[α-ω]/g, c => G2L[c] || c).replace(/[\s\-_.#]/g, '').replace(/^([a-z]{0,2})0*(?=\d)/, '$1');
   const codeHits = (raw, list) => { const k = ckey(raw); if (!/^[a-z]{0,2}\d+$/.test(k)) return null;
-    const hit = list.filter(p => p.code && (ckey(p.code) === k || (/^\d+$/.test(k) && ckey(p.code).replace(/^[a-z]+/, '') === k)));
+    const hit = list.filter(p => [p.code, p.oc].some(c => c && (ckey(c) === k || (/^\d+$/.test(k) && ckey(c).replace(/^[a-z]+/, '') === k))));
     return hit.length ? hit : null; };
-  const textHits = (raw, list, hayOf) => { const ws = raw.trim().split(/\s+/).map(norm); return list.filter(p => { const hay = hayOf(p) + ' ' + ckey(p.code); return ws.every(w => hay.includes(w) || (/^[a-z]{1,2}\d+$/.test(ckey(w)) && hay.includes(ckey(w)))); }); };
+  const textHits = (raw, list, hayOf) => { const ws = raw.trim().split(/\s+/).map(norm); return list.filter(p => { const hay = hayOf(p) + ' ' + ckey(p.code) + ' ' + ckey(p.oc); return ws.every(w => hay.includes(w) || (/^[a-z]{1,2}\d+$/.test(ckey(w)) && hay.includes(ckey(w)))); }); };
   const search = (raw, list, hayOf) => { const c = codeHits(raw, list), t = textHits(raw, list, hayOf);
     if (!c) return t; const k = ckey(raw); return /^\d+$/.test(k) ? [...c, ...t.filter(p => !c.includes(p))] : c; };
 
